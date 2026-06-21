@@ -1,0 +1,111 @@
+/* ── App Grid Structure ─────────────────────────── */
+.app-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* ── Outer Sidebar (Icon rail) ─────────────────── */
+.outer-sidebar {
+  width: var(--sidebar-width-narrow);
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  justify-content: space-between;
+  user-select: none;
+  /* ponytail: no border — flat dark bleed into bg */
+}
+
+/* ── Inner Sidebar (Chat list) ─────────────────── */
+.inner-sidebar {
+  width: var(--sidebar-width-wide);
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: width var(--transition-smooth);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.inner-sidebar.collapsed {
+  width: 0;
+  border-right: none;
+}
+
+/* ── Main Workspace ────────────────────────────── */
+.main-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+/* ── Toolbar ───────────────────────────────────── */
+.workspace-toolbar {
+  height: 50px;
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 150px 0 28px;
+  /* ponytail: reserve space for OS window controls on the right */
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+/* ── Chat Split Container ──────────────────────── */
+.chat-split-container {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  height: calc(100% - 50px);
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.split-pane {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.split-pane:not(:last-child) {
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* ── Memory Panel ──────────────────────────────── */
+.memory-panel-container {
+  width: 280px;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width var(--transition-smooth);
+}
+
+.memory-panel-container.collapsed {
+  width: 0;
+  border-left: none;
+}

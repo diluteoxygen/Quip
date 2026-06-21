@@ -1,0 +1,385 @@
+/* ── Chat Container ────────────────────────────── */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+/* ── Messages Feed ─────────────────────────────── */
+.messages-pane {
+  flex: 1;
+  overflow-y: auto;
+  padding: 48px 24px 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Message Layout ────────────────────────────── */
+.message-row {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.message-row.user {
+  align-items: flex-end;
+}
+
+.message-row.assistant {
+  align-items: flex-start;
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  position: relative;
+  color: var(--text-primary);
+}
+
+.message-row.user .message-bubble {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  text-align: right;
+  padding: 12px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+}
+
+.message-row.assistant .message-bubble {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: none;
+  padding: 4px 0;
+}
+
+/* ── Message Meta ──────────────────────────────── */
+.message-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.message-row.user .message-meta {
+  justify-content: flex-end;
+}
+
+.message-provider-tag {
+  color: var(--text-muted);
+  padding: 0;
+  font-size: 11px;
+  text-transform: capitalize;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: none;
+}
+
+/* ── Markdown Rendering ────────────────────────── */
+.markdown-body pre {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  margin: 16px 0;
+  overflow: auto;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+.code-block-header {
+  background-color: var(--bg-tertiary);
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.code-block-header button {
+  padding: 3px 8px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.code-block-header button:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+.markdown-body code {
+  padding: 2px 6px;
+  background-color: var(--bg-tertiary);
+  border-radius: 6px;
+  font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+.markdown-body pre code {
+  padding: 16px;
+  display: block;
+  background-color: transparent;
+  overflow-x: auto;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.markdown-body ul, .markdown-body ol {
+  padding-left: 20px;
+  margin-bottom: 16px;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.markdown-body th, .markdown-body td {
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: var(--bg-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ── Floating Composer ─────────────────────────── */
+.composer-area {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 720px;
+  padding: 0 24px;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.composer-input-wrapper {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-xl);
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.composer-input-wrapper:focus-within {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.35);
+}
+
+.composer-textarea {
+  width: 100%;
+  height: 44px;
+  resize: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+}
+
+.composer-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.composer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.composer-tool-btn {
+  padding: 5px 8px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: color var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.composer-tool-btn:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+}
+
+.composer-tool-btn.active {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+/* Send button: circular, light fill, dark arrow */
+.send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+.send-btn:hover {
+  opacity: 0.9;
+}
+
+.send-btn:disabled {
+  background-color: var(--bg-tertiary);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ── Typing Indicator ──────────────────────────── */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.typing-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  animation: typingPulse 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingPulse {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Split View ────────────────────────────────── */
+.split-view-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.comparison-pane-header {
+  padding: 12px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+/* ── Status Indicators ─────────────────────────── */
+.webview-status-indicator {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.webview-status-indicator.success { background-color: rgba(85, 168, 122, 0.08); color: var(--success-color); }
+.webview-status-indicator.warning { background-color: rgba(196, 155, 85, 0.08); color: var(--warning-color); }
+.webview-status-indicator.danger { background-color: rgba(196, 85, 85, 0.08); color: var(--danger-color); }
+.webview-status-indicator.info { background-color: rgba(255, 255, 255, 0.04); color: var(--text-secondary); }
+
+/* ── Hero Empty State ──────────────────────────── */
+.hero-empty-state {
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 14vh;
+  gap: 16px;
+  animation: heroFadeIn 0.6s ease-out both;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: 60px;
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  max-width: 520px;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* ── Streaming Cursor ──────────────────────────── */
+.streaming-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  background-color: var(--text-primary);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
